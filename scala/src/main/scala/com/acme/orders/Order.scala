@@ -4,7 +4,7 @@ import java.time.Instant
 import java.util.UUID
 
 enum OrderStatus:
-  case New, Paid, Cancelled, Failed
+  case New, Reserved, Paid, Shipped, Delivered, Cancelled, Refunded, Failed
 
 final case class OrderLine(sku: Sku, quantity: Int, unitPrice: Money):
   require(quantity > 0, s"quantity must be positive: $quantity")
