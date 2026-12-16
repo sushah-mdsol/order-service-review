@@ -34,6 +34,10 @@ public record Money(long cents, Currency currency) {
         return new Money(Math.multiplyExact(cents, factor), currency);
     }
 
+    public Money percent(int percent) {
+        return new Money(cents * percent / 100, currency);
+    }
+
     public boolean isZero() {
         return cents == 0;
     }
